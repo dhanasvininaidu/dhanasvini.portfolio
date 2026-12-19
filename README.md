@@ -66,3 +66,10 @@ python -m http.server 8090
 ### Deployment
 - **GitHub Pages**: Push to `main`, open **Settings → Pages**, deploy from branch `main` / `/ (root)`.
 - **Netlify / Vercel**: Import the repository with no build command and output directory set to `.`.
+
+## Owner-Only Editing & Security Model
+
+- This site is a **read-only static public portfolio**. Visitors can browse every section without signing in and have no editing controls, forms, client-side CMS, `localStorage` persistence, or write endpoints.
+- **Who can edit:** Only the GitHub repository owner (`dhanasvininaidu`) with authenticated repository push access can modify content, skills, projects, images, or configuration by committing to `main`.
+- **Recommended owner safeguard:** Keep two-factor authentication (2FA) enabled on GitHub so nobody else can push changes or alter Pages settings.
+- **Future editor/admin rule:** If a web-based editor is ever introduced in the future, it must enforce secure owner authentication and **server-side authorization**—never frontend button hiding or client-side checks alone.
