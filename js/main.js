@@ -250,38 +250,19 @@
     });
   }
 
-  // Resume: Gracefully hide download action if real PDF is not enabled
-  const resumeDownloadBtn = document.getElementById("resumeDownloadBtn");
+  // Resume: Simple resume-coming-soon messaging + direct email contact
   const resumeRequestBtn = document.getElementById("resumeRequestBtn");
   const resumeHint = document.getElementById("resumeHint");
 
-  if (resumeCfg.enabled && resumeCfg.filePath) {
-    if (resumeDownloadBtn) {
-      resumeDownloadBtn.setAttribute("href", resumeCfg.filePath);
-      resumeDownloadBtn.setAttribute("download", resumeCfg.fileName || "Dhanasvini_Naidu_Resume.pdf");
-      resumeDownloadBtn.hidden = false;
-    }
-    if (resumeRequestBtn) {
-      resumeRequestBtn.hidden = true;
-    }
-    if (resumeHint) {
-      resumeHint.textContent = "PDF resume ready for download.";
-    }
-  } else {
-    if (resumeDownloadBtn) {
-      resumeDownloadBtn.hidden = true;
-    }
-    if (resumeRequestBtn && email) {
-      resumeRequestBtn.setAttribute(
-        "href",
-        `mailto:${email}?subject=${encodeURIComponent("Resume Request — Dhanasvini Naidu")}`
-      );
-      resumeRequestBtn.hidden = false;
-    }
-    if (resumeHint) {
-      resumeHint.textContent =
-        resumeCfg.unavailableMessage ||
-        "Resume PDF is currently being updated. Request a copy via email.";
-    }
+  if (resumeRequestBtn && email) {
+    resumeRequestBtn.setAttribute(
+      "href",
+      `mailto:${email}?subject=${encodeURIComponent("Resume Request — Dhanasvini Naidu")}`
+    );
+  }
+  if (resumeHint) {
+    resumeHint.textContent =
+      resumeCfg.unavailableMessage ||
+      "Resume coming soon — feel free to reach out via email in the meantime.";
   }
 })();

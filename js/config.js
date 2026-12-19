@@ -18,13 +18,12 @@ window.PORTFOLIO_CONFIG = {
   ownerEditUrl: "https://github.com/dhanasvininaidu/dhanasvini.portfolio",
 
   resume: {
-    // To activate direct download:
-    // 1. Place your real PDF at assets/resume/Dhanasvini_Naidu_Resume.pdf
-    // 2. Change enabled to true below.
+    // When your real PDF is uploaded to assets/resume/Dhanasvini_Naidu_Resume.pdf,
+    // re-add the download button in index.html and set enabled: true.
     enabled: false,
     filePath: "assets/resume/Dhanasvini_Naidu_Resume.pdf",
     fileName: "Dhanasvini_Naidu_Resume.pdf",
     unavailableMessage:
-      "Resume PDF is currently being updated. You can request a copy via email.",
+      "Resume coming soon — feel free to reach out via email.",
   },
 };

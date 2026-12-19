@@ -60,7 +60,26 @@
 }
 
 .section-divider {
-  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  border-top: none;
+}
+
+.section-divider::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92%, 1180px);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(148, 163, 184, 0.14) 22%,
+    rgba(34, 211, 238, 0.18) 50%,
+    rgba(139, 92, 246, 0.15) 72%,
+    transparent 100%
+  );
+  pointer-events: none;
 }
 
 /* Subtle section-level orbital accent SVGs */
@@ -421,6 +440,27 @@
   gap: 1.15rem;
 }
 
+@media (min-width: 640px) {
+  .learning-grid .learning-card--last {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .learning-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .learning-grid .learning-card {
+    grid-column: span 2;
+  }
+
+  .learning-grid .learning-card:nth-child(4),
+  .learning-grid .learning-card:nth-child(5) {
+    grid-column: span 3;
+  }
+}
+
 .activities-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -503,14 +543,16 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .project-card--flagship {
+  .project-card--flagship,
+  .project-card--secondary-wide {
     grid-column: span 2;
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
     align-items: stretch;
   }
 
-  .project-card--flagship .project-visual {
+  .project-card--flagship .project-visual,
+  .project-card--secondary-wide .project-visual {
     aspect-ratio: auto;
     min-height: 100%;
     border-bottom: none;
