@@ -1,148 +1,30 @@
 /**
  * Project Case Studies, Category Filtering & Accessible Modal Controller
- * Strictly truthful descriptions with clear distinction between:
- * - Research Prototype / Ongoing Work
- * - Concept / Prototype
- * - Completed Academic Prototype / Demonstrations
- * Zero fabricated metrics, awards, publications, or deployment claims.
+ * Reads editable project content from window.PORTFOLIO_DATA.projects (js/data.js).
  */
 
 (function () {
-  const PROJECT_DATA = {
-    "orbital-x": {
-      eyebrow: "Flagship Project · Space Technology / Intelligent Systems",
-      title: "ORBITAL-X",
-      status: "Ongoing Research Prototype",
-      statusClass: "skill-status--learning",
-      kind: "Ongoing Exploration & Prototyping",
-      problemStatement:
-        "Deep-space missions such as an Earth-to-Mars transit face communication delays and constrained human intervention, making early fault awareness and structured onboard decision support essential conceptual challenges.",
-      objective:
-        "Explore and prototype an intelligent mission assurance software concept capable of representing simulated subsystem states, surfacing anomalies, and supporting mission continuity and autonomous planning.",
-      technologies: [
-        "Mission Assurance Concepts",
-        "Fault Awareness",
-        "Decision Support",
-        "Autonomous Planning",
-        "Simulated Telemetry Logic",
-        "AI / Agentic Exploration",
-      ],
-      architecture: [
-        "Simulated Spacecraft State",
-        "Subsystem Fault Awareness",
-        "Decision Support Logic",
-        "Autonomous Continuity Planning",
-      ],
-      contribution:
-        "Conceptual framing, system-flow structuring, and software research prototyping exploring how intelligent assurance workflows can support a simulated Earth-to-Mars mission environment.",
-      currentStatus:
-        "Ongoing research-oriented software prototype operating strictly in a simulated environment. Not deployed on a real spacecraft, not flight-certified, and not operational NASA/ISRO technology. No experimental results or publications are claimed.",
-      links: {
-        github: "",
-        demo: "",
-      },
-    },
-    foodbridge: {
-      eyebrow: "Web Application · Social Impact Concept",
-      title: "FOODBRIDGE",
-      status: "Concept · Ongoing Prototype",
-      statusClass: "skill-status--learning",
-      kind: "Concept & Frontend Prototype",
-      problemStatement:
-        "Surplus food from restaurants, hotels, bakeries, supermarkets, and caterers often goes unused when there is no simple coordination view linking donors with nearby NGOs and distribution networks.",
-      objective:
-        "Design a clean web platform concept that visually connects surplus food donors with NGOs and distribution routes through an interactive map interface.",
-      technologies: [
-        "React",
-        "TypeScript",
-        "Vite",
-        "CSS",
-        "Leaflet",
-        "OpenStreetMap",
-        "Supabase (Planned)",
-      ],
-      architecture: [
-        "Donor & NGO Interface (React/TS)",
-        "Map Layer (Leaflet / OpenStreetMap)",
-        "Route & Node Visualization",
-        "Backend Sync (Supabase Planned)",
-      ],
-      contribution:
-        "Frontend concept design and prototype structure using React, TypeScript, Vite, CSS, and Leaflet/OpenStreetMap mapping. Backend data storage and authentication via Supabase remain planned.",
-      currentStatus:
-        "Concept and ongoing frontend prototype. Supabase integration is planned and not yet deployed. The platform is not publicly launched or actively serving beneficiaries.",
-      links: {
-        github: "",
-        demo: "",
-      },
-    },
-    "vehicle-accident": {
-      eyebrow: "Academic IoT Project · Embedded Systems",
-      title: "Vehicle Accident Detection and Alert System",
-      status: "Academic Prototype",
-      statusClass: "skill-status--used",
-      kind: "Completed Academic Hardware Prototype",
-      problemStatement:
-        "Delayed awareness after sudden impact or abnormal vehicle tilt can slow down communication when a rider or driver cannot manually send an alert.",
-      objective:
-        "Build a compact academic IoT prototype that monitors motion data for accident-like events, activates a local audible warning, and transmits a Telegram alert notification.",
-      technologies: [
-        "NodeMCU ESP8266",
-        "MPU6050",
-        "Arduino IDE",
-        "Buzzer Module",
-        "Telegram Alerts",
-      ],
-      architecture: [
-        "MPU6050 Motion Input",
-        "NodeMCU ESP8266 Threshold Check",
-        "Local Buzzer Alarm",
-        "Telegram Alert Notification",
-      ],
-      contribution:
-        "Hardware interfacing of MPU6050 and buzzer with NodeMCU ESP8266, Arduino IDE sketch configuration, threshold logic setup, and Telegram alert integration for academic demonstration.",
-      currentStatus:
-        "Completed academic IoT prototype built for engineering coursework. Intended strictly for prototype demonstration—does not guarantee real-world accident detection or emergency response.",
-      links: {
-        github: "",
-        demo: "",
-      },
-    },
-    "iot-demos": {
-      eyebrow: "Hardware Prototyping · Technical Demonstrations",
-      title: "IoT Technical Demonstrations",
-      status: "Completed Demonstrations",
-      statusClass: "skill-status--used",
-      kind: "Hands-On Technical Demonstrations",
-      problemStatement:
-        "Foundational IoT concepts are easiest to understand when sensor inputs, microcontroller logic, and real-time notifications are shown working together in physical circuits.",
-      objective:
-        "Create concise, working hardware demonstrations connecting light-sensing components with microcontrollers and messaging alerts.",
-      technologies: [
-        "Arduino Uno",
-        "NodeMCU",
-        "LDR Sensors",
-        "Telegram Integration",
-      ],
-      architecture: [
-        "LDR Sensor Signal",
-        "Arduino Uno / NodeMCU Logic",
-        "Condition Trigger",
-        "Telegram Message Output",
-      ],
-      contribution:
-        "Circuit assembly, sensor calibration for demo conditions, microcontroller programming, and Telegram notification setup for live academic demonstrations.",
-      currentStatus:
-        "Completed hands-on technical demonstrations showcasing foundational IoT prototyping workflows. No additional unverified deployments or outcomes are claimed.",
-      links: {
-        github: "",
-        demo: "",
-      },
-    },
-  };
+  const DATA = window.PORTFOLIO_DATA || {};
+  const PROJECT_DATA = DATA.projects || {};
 
-  // Gracefully hide/show real external links on project cards
+  // Hydrate optional real project photos (keeps SVG schematic if empty)
   Object.entries(PROJECT_DATA).forEach(([id, project]) => {
+    if (project.image) {
+      const visual = document.querySelector(`[data-project-visual="${id}"]`);
+      if (visual) {
+        const img = document.createElement("img");
+        img.src = project.image;
+        img.alt = project.imageAlt || project.title;
+        img.loading = "lazy";
+        img.className = "project-photo";
+        img.addEventListener("error", () => {
+          img.remove();
+        });
+        visual.prepend(img);
+      }
+    }
+
+    // Gracefully hide/show real external links on project cards
     const cardLinks = document.querySelector(`[data-project-links="${id}"]`);
     if (!cardLinks) return;
 
@@ -234,7 +116,7 @@
 
     if (archEl) {
       archEl.innerHTML = "";
-      project.architecture.forEach((step, idx) => {
+      (project.architecture || []).forEach((step, idx) => {
         const node = document.createElement("div");
         node.className = "arch-step";
         const num = document.createElement("span");
@@ -251,7 +133,7 @@
 
     if (techEl) {
       techEl.innerHTML = "";
-      project.technologies.forEach((tech) => {
+      (project.technologies || []).forEach((tech) => {
         const span = document.createElement("span");
         span.className = "tech-tag";
         span.textContent = tech;
@@ -303,7 +185,6 @@
     }
   }
 
-  // Expose cleanly for interactive skill constellation cross-links
   window.openProjectModal = openModal;
 
   document.querySelectorAll("[data-project-open]").forEach((trigger) => {

@@ -160,20 +160,23 @@
 .hero-name {
   font-size: var(--text-hero);
   font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
-  margin-bottom: 1rem;
-  color: var(--color-soft-white);
+  letter-spacing: -0.04em;
+  line-height: 1.03;
+  margin-bottom: 1.15rem;
+  background: linear-gradient(180deg, #f8fafc 0%, #dbeafe 72%, #c4b5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .hero-headline {
   font-family: var(--font-display);
-  font-size: clamp(1.1rem, 1.8vw, 1.38rem);
+  font-size: clamp(1.06rem, 1.72vw, 1.32rem);
   font-weight: 500;
-  line-height: 1.45;
+  line-height: 1.5;
   color: var(--color-off-white);
-  margin-bottom: 1.25rem;
-  max-width: 640px;
+  margin-bottom: 1rem;
+  max-width: 600px;
 }
 
 .hero-headline .accent-sep {
@@ -718,6 +721,115 @@
   font-size: 0.84rem;
   color: var(--color-muted-grey-dim);
   font-style: italic;
+}
+
+/* Merged Concise "Currently Exploring" Subsection inside Skills */
+.exploring-subsection {
+  margin-top: 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.exploring-subhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.exploring-subhead h3 {
+  font-size: 1.15rem;
+  color: var(--color-soft-white);
+}
+
+.exploring-subhead p {
+  font-size: 0.88rem;
+  color: var(--color-muted-grey);
+}
+
+.exploring-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .exploring-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .exploring-strip {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.exploring-item {
+  padding: 0.95rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: rgba(8, 16, 33, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.exploring-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.exploring-item-name {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-soft-white);
+}
+
+.exploring-item-detail {
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--color-muted-grey);
+}
+
+/* Optional real project photo inside visual container */
+.project-photo {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.project-visual .project-photo + svg {
+  display: none;
+}
+
+/* Research Interests vs Completed Publications Clarity Bar */
+.research-status-bar {
+  margin-top: 1.35rem;
+  padding: 0.95rem 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: rgba(8, 16, 33, 0.65);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1.5rem;
+  font-size: 0.86rem;
+  color: var(--color-muted-grey);
+}
+
+.research-status-bar strong {
+  color: var(--color-off-white);
 }
 
 /* Project Filters */

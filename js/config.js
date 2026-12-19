@@ -24,6 +24,6 @@ window.PORTFOLIO_CONFIG = {
     filePath: "assets/resume/Dhanasvini_Naidu_Resume.pdf",
     fileName: "Dhanasvini_Naidu_Resume.pdf",
     unavailableMessage:
-      "Resume coming soon — feel free to reach out via email.",
+      "Resume Coming Soon — email me for inquiries.",
   },
 };

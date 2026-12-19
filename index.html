@@ -88,11 +88,10 @@
       <li><a href="#projects">Projects <span class="mobile-nav-index">03</span></a></li>
       <li><a href="#skills">Skills <span class="mobile-nav-index">04</span></a></li>
       <li><a href="#research">Research <span class="mobile-nav-index">05</span></a></li>
-      <li><a href="#learning">Currently Exploring <span class="mobile-nav-index">06</span></a></li>
-      <li><a href="#education">Education <span class="mobile-nav-index">07</span></a></li>
-      <li><a href="#activities">Activities <span class="mobile-nav-index">08</span></a></li>
-      <li><a href="#resume">Resume <span class="mobile-nav-index">09</span></a></li>
-      <li><a href="#contact">Contact <span class="mobile-nav-index">10</span></a></li>
+      <li><a href="#education">Education <span class="mobile-nav-index">06</span></a></li>
+      <li><a href="#activities">Activities <span class="mobile-nav-index">07</span></a></li>
+      <li><a href="#resume">Resume <span class="mobile-nav-index">08</span></a></li>
+      <li><a href="#contact">Contact <span class="mobile-nav-index">09</span></a></li>
     </ul>
 
     <div class="mobile-drawer-socials">
@@ -296,7 +295,7 @@
         <div class="projects-grid">
           <!-- ORBITAL-X — Flagship -->
           <article class="card project-card project-card--flagship reveal" data-category="space">
-            <div class="project-visual">
+            <div class="project-visual" data-project-visual="orbital-x">
               <svg viewBox="0 0 560 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ORBITAL-X Earth-to-Mars trajectory schematic">
                 <rect width="560" height="360" fill="#050b18" />
                 <defs>
@@ -354,7 +353,7 @@
 
           <!-- FOODBRIDGE -->
           <article class="card project-card reveal" data-category="web">
-            <div class="project-visual">
+            <div class="project-visual" data-project-visual="foodbridge">
               <svg viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FOODBRIDGE donor-to-NGO map network schematic">
                 <rect width="480" height="270" fill="#050b18" />
                 <path d="M0 54H480M0 108H480M0 162H480M0 216H480M96 0V270M192 0V270M288 0V270M384 0V270" stroke="rgba(148,163,184,0.055)" />
@@ -402,7 +401,7 @@
 
           <!-- Vehicle Accident Detection and Alert System -->
           <article class="card project-card reveal reveal-delay-1" data-category="iot">
-            <div class="project-visual">
+            <div class="project-visual" data-project-visual="vehicle-accident">
               <svg viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vehicle Accident Detection motion event waveform schematic">
                 <rect width="480" height="270" fill="#050b18" />
                 <path d="M0 90H480M0 135H480M0 180H480M96 0V270M192 0V270M288 0V270M384 0V270" stroke="rgba(148,163,184,0.055)" />
@@ -444,7 +443,7 @@
 
           <!-- IoT Technical Demonstrations -->
           <article class="card project-card project-card--secondary-wide reveal" data-category="iot">
-            <div class="project-visual">
+            <div class="project-visual" data-project-visual="iot-demos">
               <svg viewBox="0 0 560 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IoT technical demonstrations signal pipeline diagram">
                 <rect width="560" height="240" fill="#050b18" />
                 <path d="M0 60H560M0 120H560M0 180H560M140 0V240M280 0V240M420 0V240" stroke="rgba(148,163,184,0.055)" />
@@ -614,6 +613,15 @@
             <span class="skill-inspector-empty" id="skillInspectorEmpty" hidden>Used in coursework &amp; ongoing self-study.</span>
           </div>
         </div>
+
+        <!-- Concise Merged "Currently Exploring" Subsection (Zero Repetition) -->
+        <div class="exploring-subsection reveal" id="exploring">
+          <div class="exploring-subhead">
+            <h3>Currently Exploring</h3>
+            <p>Focused areas where I am actively deepening hands-on fluency right now.</p>
+          </div>
+          <div class="exploring-strip" id="exploringStrip" aria-label="Currently exploring technologies"></div>
+        </div>
       </div>
     </section>
 
@@ -684,69 +692,19 @@
             <p>Examining how intelligent reasoning workflows and agentic concepts can support adaptive task planning during ongoing prototyping.</p>
           </article>
         </div>
-      </div>
-    </section>
 
-    <!-- 6. Currently Exploring -->
-    <section class="section section-divider" id="learning" aria-labelledby="learning-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">05 / Currently Exploring</span>
-          <h2 class="section-title" id="learning-heading">Currently Exploring</h2>
-          <p class="section-subtitle">
-            Five focused areas where I am actively deepening hands-on fluency right now.
-          </p>
-        </div>
-
-        <div class="learning-grid">
-          <article class="card learning-card reveal">
-            <div class="learning-card-top">
-              <h3>Python</h3>
-              <span class="skill-status skill-status--learning">Learning</span>
-            </div>
-            <p>Core scripting, clean logic, and problem-solving foundations for AI and software workflows.</p>
-          </article>
-
-          <article class="card learning-card reveal reveal-delay-1">
-            <div class="learning-card-top">
-              <h3>SQL / DBMS</h3>
-              <span class="skill-status skill-status--learning">Learning</span>
-            </div>
-            <p>Relational modeling, schema principles, and structured database queries.</p>
-          </article>
-
-          <article class="card learning-card reveal reveal-delay-2">
-            <div class="learning-card-top">
-              <h3>AI</h3>
-              <span class="skill-status skill-status--learning">Learning</span>
-            </div>
-            <p>Foundational concepts behind intelligent systems and applied reasoning.</p>
-          </article>
-
-          <article class="card learning-card reveal">
-            <div class="learning-card-top">
-              <h3>Agentic AI</h3>
-              <span class="skill-status skill-status--exploring">Exploring</span>
-            </div>
-            <p>Tool-using workflows and structured autonomous decision-support concepts.</p>
-          </article>
-
-          <article class="card learning-card learning-card--last reveal reveal-delay-1">
-            <div class="learning-card-top">
-              <h3>Flutter</h3>
-              <span class="skill-status skill-status--exploring">Exploring</span>
-            </div>
-            <p>Cross-platform mobile interface fundamentals for future app concepts.</p>
-          </article>
+        <div class="research-status-bar reveal" role="note">
+          <span><strong>Research Interests &amp; Prototyping:</strong> Ongoing independent exploration and conceptual software modeling.</span>
+          <span><strong>Completed Publications:</strong> None at present.</span>
         </div>
       </div>
     </section>
 
-    <!-- 7. Education -->
-    <section class="section section--tinted section-divider" id="education" aria-labelledby="education-heading">
+    <!-- 5. Education -->
+    <section class="section section-divider" id="education" aria-labelledby="education-heading">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">06 / Education</span>
+          <span class="section-eyebrow">05 / Education</span>
           <h2 class="section-title" id="education-heading">Academic Background</h2>
         </div>
 
@@ -782,11 +740,11 @@
       </div>
     </section>
 
-    <!-- 8. Activities -->
-    <section class="section section-divider" id="activities" aria-labelledby="activities-heading">
+    <!-- 6. Activities -->
+    <section class="section section--tinted section-divider" id="activities" aria-labelledby="activities-heading">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">07 / Activities</span>
+          <span class="section-eyebrow">06 / Activities</span>
           <h2 class="section-title" id="activities-heading">Beyond the Classroom</h2>
         </div>
 
@@ -834,15 +792,15 @@
       </div>
     </section>
 
-    <!-- 9. Resume -->
-    <section class="section section--tinted section-divider" id="resume" aria-labelledby="resume-heading">
+    <!-- 7. Resume -->
+    <section class="section section-divider" id="resume" aria-labelledby="resume-heading">
       <div class="container">
         <div class="resume-panel reveal">
           <div class="resume-copy">
-            <span class="section-eyebrow">08 / Resume</span>
-            <h2 id="resume-heading">Resume</h2>
+            <span class="section-eyebrow">07 / Resume</span>
+            <h2 id="resume-heading">Resume Coming Soon</h2>
             <p>
-              Resume coming soon. Feel free to reach out via email for my latest academic profile or internship inquiries.
+              My latest resume is currently being prepared. Feel free to reach out via email for my academic profile or internship inquiries.
             </p>
           </div>
 
@@ -852,17 +810,17 @@
               <span>Email Me</span>
             </a>
 
-            <span class="resume-hint" id="resumeHint">Resume coming soon — feel free to reach out via email.</span>
+            <span class="resume-hint" id="resumeHint">Resume Coming Soon — email me for inquiries.</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 10. Contact -->
-    <section class="section section-divider" id="contact" aria-labelledby="contact-heading">
+    <!-- 8. Contact -->
+    <section class="section section--tinted section-divider" id="contact" aria-labelledby="contact-heading">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">09 / Contact</span>
+          <span class="section-eyebrow">08 / Contact</span>
           <h2 class="section-title" id="contact-heading">Get in Touch</h2>
           <p class="section-subtitle">
             Open to internship conversations, technical collaborations, and discussions on software engineering, AI, IoT, and space technology.
@@ -997,6 +955,7 @@
 
   <!-- Scripts -->
   <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
   <script src="js/cosmic-bg.js"></script>
   <script src="js/projects.js"></script>
   <script src="js/skills.js"></script>
