@@ -25,9 +25,9 @@ body {
   color: var(--color-off-white);
   background-color: var(--color-midnight);
   background-image:
-    radial-gradient(ellipse 70% 45% at 22% -5%, rgba(34, 211, 238, 0.055), transparent 65%),
-    radial-gradient(ellipse 65% 42% at 85% 15%, rgba(139, 92, 246, 0.065), transparent 62%),
-    linear-gradient(180deg, #040812 0%, #060d1c 48%, #040812 100%);
+    radial-gradient(ellipse 80% 55% at 18% 0%, rgba(15, 34, 72, 0.55), transparent 68%),
+    radial-gradient(ellipse 75% 50% at 88% 18%, rgba(28, 22, 68, 0.48), transparent 66%),
+    linear-gradient(180deg, #050a18 0%, #081126 32%, #0a122b 64%, #060d20 100%);
   min-height: 100vh;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -134,6 +134,35 @@ code {
   top: 1rem;
 }
 
+/* Animated Diffused Nebula Atmosphere (Compositor-Only, Strictly Behind Content) */
+.cosmic-nebula {
+  position: fixed;
+  inset: -12%;
+  z-index: -3;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 46% 36% at 20% 22%, rgba(34, 211, 238, 0.068), transparent 72%),
+    radial-gradient(ellipse 52% 40% at 78% 18%, rgba(99, 102, 241, 0.08), transparent 74%),
+    radial-gradient(ellipse 48% 38% at 62% 76%, rgba(139, 92, 246, 0.072), transparent 72%),
+    radial-gradient(ellipse 42% 34% at 16% 78%, rgba(30, 64, 175, 0.095), transparent 70%);
+  transform: translate3d(0, 0, 0);
+  animation: nebulaDriftA 46s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.cosmic-nebula::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 40% 30% at 84% 58%, rgba(34, 211, 238, 0.05), transparent 72%),
+    radial-gradient(ellipse 44% 34% at 34% 48%, rgba(124, 58, 237, 0.058), transparent 74%);
+  transform: translate3d(0, 0, 0);
+  animation: nebulaDriftB 58s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
 /* Unified Cosmic Starfield & Meteor Canvas (Strictly Behind Content) */
 .cosmic-canvas {
   position: fixed;
@@ -151,11 +180,11 @@ code {
   z-index: -1;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(148, 163, 184, 0.024) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.024) 1px, transparent 1px);
+    linear-gradient(rgba(148, 163, 184, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.028) 1px, transparent 1px);
   background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 18%, #000 10%, transparent 92%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 18%, #000 10%, transparent 92%);
+  mask-image: radial-gradient(ellipse 84% 72% at 50% 22%, #000 12%, transparent 94%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 72% at 50% 22%, #000 12%, transparent 94%);
 }
 
 /* Ensure main regions sit cleanly above background layers */

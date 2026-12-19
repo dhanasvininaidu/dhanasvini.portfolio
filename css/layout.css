@@ -18,28 +18,71 @@
 .section--tinted {
   background: linear-gradient(
     180deg,
-    rgba(10, 19, 36, 0) 0%,
-    rgba(10, 19, 36, 0.42) 15%,
-    rgba(10, 19, 36, 0.42) 85%,
-    rgba(10, 19, 36, 0) 100%
+    rgba(11, 22, 46, 0) 0%,
+    rgba(12, 23, 49, 0.44) 16%,
+    rgba(15, 21, 52, 0.42) 82%,
+    rgba(11, 22, 46, 0) 100%
   );
 }
 
-.section-divider {
-  border-top: 1px solid var(--color-border);
+/* Section-specific atmospheric intensity (seamless transitions) */
+#home::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 52% 48% at 76% 44%, rgba(34, 211, 238, 0.068), transparent 68%),
+    radial-gradient(ellipse 46% 42% at 18% 28%, rgba(99, 102, 241, 0.06), transparent 68%);
+  z-index: 0;
 }
 
-/* Subtle section-level orbital accent SVG */
+#projects::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 48% 36% at 14% 26%, rgba(34, 211, 238, 0.055), transparent 72%),
+    radial-gradient(ellipse 44% 38% at 88% 72%, rgba(139, 92, 246, 0.058), transparent 72%);
+  z-index: 0;
+}
+
+#research::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 50% 44% at 84% 48%, rgba(139, 92, 246, 0.085), transparent 70%),
+    radial-gradient(ellipse 42% 36% at 18% 64%, rgba(34, 211, 238, 0.048), transparent 72%);
+  z-index: 0;
+}
+
+.section-divider {
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+/* Subtle section-level orbital accent SVGs */
 .section-orbit-bg {
   position: absolute;
-  right: -120px;
+  right: -130px;
   top: 50%;
-  width: 520px;
-  height: 520px;
+  width: 540px;
+  height: 540px;
   transform: translateY(-50%);
   pointer-events: none;
-  opacity: 0.42;
+  opacity: 0.45;
   z-index: 0;
+}
+
+.section-orbit-bg--left {
+  left: -170px;
+  right: auto;
+  top: 22%;
+  width: 460px;
+  height: 460px;
+  opacity: 0.34;
 }
 
 .section > .container {

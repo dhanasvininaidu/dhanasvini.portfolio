@@ -20,9 +20,36 @@
 .reveal-delay-2 { transition-delay: 140ms; }
 .reveal-delay-3 { transition-delay: 210ms; }
 
+@keyframes nebulaDriftA {
+  0% {
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(1.2%, 1.4%, 0) scale(1.03);
+  }
+  100% {
+    transform: translate3d(-0.6%, 1.8%, 0) scale(1.015);
+  }
+}
+
+@keyframes nebulaDriftB {
+  0% {
+    transform: translate3d(1%, 1.2%, 0) scale(1.02);
+  }
+  100% {
+    transform: translate3d(-1.6%, -1.2%, 0) scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .cosmic-nebula,
+  .cosmic-nebula::after {
+    animation: none;
+    transform: none;
   }
 
   .reveal {

@@ -5,12 +5,13 @@
    ========================================================================== */
 
 :root {
-  /* Core Surfaces — Deep Navy */
-  --color-midnight: #040812;
-  --color-midnight-alt: #060d1c;
-  --color-deep-blue: #0a1324;
-  --color-deep-blue-elevated: #0f1b33;
-  --color-deep-blue-hover: #142340;
+  /* Core Surfaces — Rich Midnight Navy, Deep Blue & Subtle Indigo */
+  --color-midnight: #050a18;
+  --color-midnight-alt: #081126;
+  --color-indigo-deep: #0b132f;
+  --color-deep-blue: #0b162c;
+  --color-deep-blue-elevated: #101f3b;
+  --color-deep-blue-hover: #15284a;
 
   /* Restrained Cosmic Accents — Cyan & Violet */
   --color-cyan: #22d3ee;
