@@ -224,6 +224,19 @@
     }
   });
 
+  // Owner-only authenticated GitHub repository shortcut
+  const ownerEditUrl = config.ownerEditUrl || "";
+  document.querySelectorAll("[data-owner-link]").forEach((el) => {
+    if (ownerEditUrl) {
+      el.setAttribute("href", ownerEditUrl);
+      el.setAttribute("target", "_blank");
+      el.setAttribute("rel", "noopener noreferrer");
+      el.hidden = false;
+    } else {
+      el.hidden = true;
+    }
+  });
+
   // Copy Email Button
   const emailCopyBtn = document.getElementById("contactEmailCopyBtn");
   if (emailCopyBtn && email) {

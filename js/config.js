@@ -14,6 +14,9 @@ window.PORTFOLIO_CONFIG = {
     linkedin: "https://www.linkedin.com/in/dhanasvini-naidu-a550b33a9/",
   },
 
+  // Authenticated GitHub repository link for owner-only edits & file uploads
+  ownerEditUrl: "https://github.com/dhanasvininaidu/dhanasvini.portfolio",
+
   resume: {
     // To activate direct download:
     // 1. Place your real PDF at assets/resume/Dhanasvini_Naidu_Resume.pdf
